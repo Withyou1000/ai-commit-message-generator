@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Commit Message Generator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">LLM 应用基础练手项目</p>
+        <h1>AI Commit Message Generator</h1>
+        <p class="subtitle">
+          粘贴一段 <code>git diff</code>，让大模型生成规范的 Conventional Commit message。
+        </p>
+      </section>
+
+      <section class="panel">
+        <label class="field">
+          <span>模块提示，可选</span>
+          <input id="scopeInput" placeholder="例如 auth、api、ui、db" />
+        </label>
+
+        <label class="field">
+          <span>粘贴 git diff</span>
+          <textarea id="diffInput" placeholder="例如：&#10;diff --git a/app.py b/app.py&#10;+def login():&#10;+    return 'ok'"></textarea>
+        </label>
+
+        <div class="actions">
+          <button id="textBtn">生成普通文本</button>
+          <button id="jsonBtn" class="secondary">生成 JSON 结果</button>
+          <button id="streamBtn" class="ghost">流式生成</button>
+        </div>
+      </section>
+
+      <section class="result">
+        <div class="result-header">
+          <h2>生成结果</h2>
+          <span id="status">等待输入</span>
+        </div>
+        <pre id="output">把 git diff 粘贴到上面的输入框，然后点击按钮。</pre>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
